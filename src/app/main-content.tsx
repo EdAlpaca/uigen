@@ -32,18 +32,43 @@ interface MainContentProps {
 
 export function MainContent({ user, project }: MainContentProps) {
   const [activeView, setActiveView] = useState<"preview" | "code">("preview");
+  const [showBoris, setShowBoris] = useState(false);
+
+  const handleTitleClick = () => {
+    const audio = new Audio('/click-sound.mp3');
+    audio.play();
+    setShowBoris(true);
+    setTimeout(() => {
+      audio.pause();
+      audio.currentTime = 0;
+      setShowBoris(false);
+    }, 20000);
+  };
 
   return (
     <FileSystemProvider initialData={project?.data}>
       <ChatProvider projectId={project?.id} initialMessages={project?.messages}>
         <div className="h-screen w-screen overflow-hidden bg-neutral-50">
+          {showBoris && (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none"
+              style={{ background: 'rgba(0,0,0,0.5)' }}
+            >
+              <img src="/boris.gif" alt="Boris" className="max-h-screen max-w-screen object-contain" />
+            </div>
+          )}
           <ResizablePanelGroup direction="horizontal" className="h-full">
             {/* Left Panel - Chat */}
             <ResizablePanel defaultSize={35} minSize={25} maxSize={50}>
               <div className="h-full flex flex-col bg-white">
                 {/* Chat Header */}
                 <div className="h-14 flex items-center px-6 border-b border-neutral-200/60">
-                  <h1 className="text-lg font-semibold text-neutral-900 tracking-tight">React Component Generator</h1>
+                  <h1
+                    className="text-lg font-semibold text-neutral-900 tracking-tight cursor-pointer select-none"
+                    onClick={handleTitleClick}
+                  >
+                    App Generado super espectacular de Ed el Alpacas
+                  </h1>
                 </div>
 
                 {/* Chat Content */}
